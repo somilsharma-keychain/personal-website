@@ -16,7 +16,13 @@ export default function ContactForm() {
       <div className="contact-form__row">
         <label className="contact-form__field">
           <span>Name</span>
-          <input type="text" name="name" placeholder="Your name" required />
+          <input
+            type="text"
+            name="name"
+            placeholder="Your name"
+            defaultValue={state.values?.name}
+            required
+          />
           {state.errors?.name && (
             <small className="contact-form__error">{state.errors.name}</small>
           )}
@@ -28,6 +34,7 @@ export default function ContactForm() {
             type="email"
             name="email"
             placeholder="you@company.com"
+            defaultValue={state.values?.email}
             required
           />
           {state.errors?.email && (
@@ -42,6 +49,7 @@ export default function ContactForm() {
           name="message"
           placeholder="What would you like to talk about?"
           rows={5}
+          defaultValue={state.values?.message}
           required
         />
         {state.errors?.message && (

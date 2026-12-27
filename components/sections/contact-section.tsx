@@ -11,6 +11,8 @@ export function ContactSection() {
         you are hiring for frontend roles or just want to talk product and
         engineering.
       </p>
+      <ContactForm />
+      <p className="contact-alt">Or reach me directly</p>
       <div className="hero-meta hero-meta-centered">
         <a href={`mailto:${profile.email}`}>{profile.email}</a>
         <a href={`tel:${profile.phone}`}>{profile.phone}</a>
@@ -21,7 +23,6 @@ export function ContactSection() {
           LinkedIn
         </a>
       </div>
-      <ContactForm />
     </section>
   );
 }

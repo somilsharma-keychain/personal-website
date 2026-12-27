@@ -1,8 +1,15 @@
 "use server";
 
+export type ContactValues = {
+  name: string;
+  email: string;
+  message: string;
+};
+
 export type ContactState = {
   status: "idle" | "sent" | "error";
   errors?: Record<string, string>;
+  values?: ContactValues;
 };
 
 export async function submitContact(
@@ -10,14 +17,16 @@ export async function submitContact(
   formData: FormData,
 ): Promise<ContactState> {
   // get data from formData
-  const name = formData.get("name");
-  const email = formData.get("email");
-  const message = formData.get("message");
+  const values: ContactValues = {
+    name: String(formData.get("name") ?? ""),
+    email: String(formData.get("email") ?? ""),
+    message: String(formData.get("message") ?? ""),
+  };
 
   // calling BE
   const response = await fetch(`${process.env.API_URL}/contact`, {
     method: "POST",
-    body: JSON.stringify({ name, email, message }),
+    body: JSON.stringify(values),
     headers: {
       "Content-Type": "application/json",
     },
@@ -27,8 +36,9 @@ export async function submitContact(
     return { status: "sent" };
   } else if (response.status === 400) {
     const errors: Record<string, string> = await response.json();
-    return { status: "error", errors };
+    // send the typed values back so the form can refill itself
+    return { status: "error", errors, values };
   } else {
-    return { status: "error" };
+    return { status: "error", values };
   }
 }
