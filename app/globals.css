@@ -716,3 +716,67 @@ li {
 .contact-alt + .hero-meta {
   margin-top: 14px;
 }
+
+/* Mobile navigation: hamburger menu */
+.menu-toggle {
+  display: none;
+}
+
+@media (max-width: 760px) {
+  .site-header {
+    position: sticky;
+    top: 12px;
+    padding: 10px 10px 10px 18px;
+  }
+
+  .menu-toggle {
+    display: inline-flex;
+    align-items: center;
+    padding: 8px 8px 8px 12px;
+    border: 0;
+    background: transparent;
+    color: var(--text);
+    font: inherit;
+    font-size: 0.85rem;
+    cursor: pointer;
+  }
+
+  /* The menu opens as a panel over the page, so content never moves */
+  .site-nav {
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 0;
+    right: 0;
+    display: none;
+    flex-direction: column;
+    gap: 0;
+    padding: 6px 20px;
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.08);
+  }
+
+  .is-open .site-nav {
+    display: flex;
+  }
+
+  .site-nav a {
+    padding: 12px 0;
+    border-top: 1px solid var(--line);
+    color: var(--text);
+    font-size: 1rem;
+  }
+
+  .site-nav a:first-child {
+    border-top: 0;
+  }
+}
+
+/* Desktop: the floating nav sits slightly inside the content width */
+@media (min-width: 761px) {
+  .site-header {
+    width: min(calc(100% - 64px), calc(var(--max-width) - 120px));
+  }
+}
