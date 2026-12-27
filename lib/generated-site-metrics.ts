@@ -4,23 +4,23 @@ export const siteMetrics = {
   "bundleStats": [
     {
       "label": "First-load JS",
-      "value": "92.2 kB"
+      "value": "137.6 kB"
     },
     {
       "label": "Home route JS",
-      "value": "6.8 kB"
+      "value": "3.9 kB"
     },
     {
       "label": "Shared JS",
-      "value": "85.4 kB"
+      "value": "133.7 kB"
     },
     {
       "label": "Route CSS",
-      "value": "2.4 kB"
+      "value": "2.6 kB"
     },
     {
       "label": "Resume asset",
-      "value": "4.8 kB"
+      "value": "5.4 kB"
     },
     {
       "label": "Rendering",

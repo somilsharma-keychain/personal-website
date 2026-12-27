@@ -14,20 +14,50 @@ const readJson = (filePath) => JSON.parse(fs.readFileSync(filePath, "utf8"));
 const gzipSize = (filePath) => zlib.gzipSync(fs.readFileSync(filePath)).length;
 const uniq = (items) => [...new Set(items)];
 
-const appBuildManifest = readJson(path.join(nextRoot, "app-build-manifest.json"));
+// Next 14/15 wrote .next/app-build-manifest.json; Next 16 dropped it, so read the
+// build manifest and the page's client reference manifest instead.
+const readRouteAssets = () => {
+  const legacyPath = path.join(nextRoot, "app-build-manifest.json");
+  if (fs.existsSync(legacyPath)) {
+    const { pages } = readJson(legacyPath);
+    return {
+      sharedFiles: pages["/layout"].filter((file) => file.endsWith(".js")),
+      homeFiles: pages["/page"].filter((file) => file.endsWith(".js")),
+      cssFiles: pages["/layout"].filter((file) => file.endsWith(".css")),
+    };
+  }
 
-const sharedFiles = appBuildManifest.pages["/layout"].filter((file) => file.endsWith(".js"));
-const homeFiles = appBuildManifest.pages["/page"].filter((file) => file.endsWith(".js"));
-const cssFiles = appBuildManifest.pages["/layout"].filter((file) => file.endsWith(".css"));
+  const buildManifest = readJson(path.join(nextRoot, "build-manifest.json"));
+  globalThis.self = globalThis;
+  const clientManifestPath = path.join(
+    nextRoot,
+    "server",
+    "app",
+    "page_client-reference-manifest.js",
+  );
+  new Function(fs.readFileSync(clientManifestPath, "utf8"))();
+  const { entryJSFiles, entryCSSFiles } = globalThis.__RSC_MANIFEST["/page"];
+  const entryKey = (suffix) =>
+    Object.keys(entryJSFiles).find((key) => key.endsWith(suffix));
+  const layoutKey = entryKey("/app/layout");
+  const pageKey = entryKey("/app/page");
+
+  return {
+    sharedFiles: [...buildManifest.rootMainFiles, ...entryJSFiles[layoutKey]],
+    homeFiles: entryJSFiles[pageKey],
+    cssFiles: (entryCSSFiles[layoutKey] ?? []).map((entry) => entry.path),
+  };
+};
+
+const { sharedFiles, homeFiles, cssFiles } = readRouteAssets();
 
 const sharedJsBytes = uniq(sharedFiles).reduce(
   (total, file) => total + gzipSize(path.join(nextRoot, file)),
   0,
 );
-const homeRouteBytes = uniq(homeFiles.filter((file) => !sharedFiles.includes(file))).reduce(
-  (total, file) => total + gzipSize(path.join(nextRoot, file)),
-  0,
-);
+const homeRouteBytes = uniq(
+  homeFiles.filter((file) => !sharedFiles.includes(file)),
+).reduce((total, file) => total + gzipSize(path.join(nextRoot, file)), 0);
 const cssBytes = uniq(cssFiles).reduce(
   (total, file) => total + gzipSize(path.join(nextRoot, file)),
   0,
@@ -51,7 +81,10 @@ const siteMetrics = {
     ? `Last Lighthouse run: ${lighthouse.generatedAt}. Measured on a local production build in headless Chrome.`
     : lighthouse.environment,
   bundleStats: [
-    { label: "First-load JS", value: formatKilobytes(sharedJsBytes + homeRouteBytes) },
+    {
+      label: "First-load JS",
+      value: formatKilobytes(sharedJsBytes + homeRouteBytes),
+    },
     { label: "Home route JS", value: formatKilobytes(homeRouteBytes) },
     { label: "Shared JS", value: formatKilobytes(sharedJsBytes) },
     { label: "Route CSS", value: formatKilobytes(cssBytes) },
