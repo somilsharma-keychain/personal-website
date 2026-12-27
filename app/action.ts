@@ -7,7 +7,7 @@ export type ContactValues = {
 };
 
 export type ContactState = {
-  status: "idle" | "sent" | "error";
+  status: "idle" | "sent" | "error" | "limited";
   errors?: Record<string, string>;
   values?: ContactValues;
 };
@@ -43,6 +43,8 @@ export async function submitContact(
     const errors: Record<string, string> = await response.json();
     // send the typed values back so the form can refill itself
     return { status: "error", errors, values };
+  } else if (response.status === 429) {
+    return { status: "limited", values };
   } else {
     return { status: "error", values };
   }

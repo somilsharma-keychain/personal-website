@@ -88,6 +88,8 @@ export default function ContactForm() {
           {state.status === "error" &&
             !state.errors &&
             "Something went wrong. Please try again."}
+          {state.status === "limited" &&
+            "You've sent a few messages today. Please try again tomorrow."}
         </p>
       </div>
     </form>
