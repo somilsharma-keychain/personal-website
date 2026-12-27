@@ -203,7 +203,7 @@ li {
 }
 
 .button-primary {
-  background: linear-gradient(135deg, #111111, #4b4b4b);
+  background: #111111;
   color: #ffffff;
   font-weight: 700;
 }
