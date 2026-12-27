@@ -27,6 +27,7 @@
     "eslint": "9.39.5",
     "eslint-config-next": "16.5.3",
     "lighthouse": "^13.0.3",
+    "prettier": "^3.10.3",
     "typescript": "^5.8.3"
   },
   "engines": {

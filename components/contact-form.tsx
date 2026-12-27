@@ -1,3 +1,70 @@
-"use clients";
+"use client";
 
-// conts initialState: ContactState
+import { submitContact, type ContactState } from "@/app/action";
+import { useActionState } from "react";
+
+const initialState: ContactState = { status: "idle" };
+
+export default function ContactForm() {
+  const [state, formAction, pending] = useActionState(
+    submitContact,
+    initialState,
+  );
+
+  return (
+    <form action={formAction} className="contact-form" noValidate>
+      <div className="contact-form__row">
+        <label className="contact-form__field">
+          <span>Name</span>
+          <input type="text" name="name" placeholder="Your name" required />
+          {state.errors?.name && (
+            <small className="contact-form__error">{state.errors.name}</small>
+          )}
+        </label>
+
+        <label className="contact-form__field">
+          <span>Email</span>
+          <input
+            type="email"
+            name="email"
+            placeholder="you@company.com"
+            required
+          />
+          {state.errors?.email && (
+            <small className="contact-form__error">{state.errors.email}</small>
+          )}
+        </label>
+      </div>
+
+      <label className="contact-form__field">
+        <span>Message</span>
+        <textarea
+          name="message"
+          placeholder="What would you like to talk about?"
+          rows={5}
+          required
+        />
+        {state.errors?.message && (
+          <small className="contact-form__error">{state.errors.message}</small>
+        )}
+      </label>
+
+      <div className="contact-form__footer">
+        <button
+          type="submit"
+          className="button button-primary"
+          disabled={pending}
+        >
+          {pending ? "Sending…" : "Send message"}
+        </button>
+
+        <p className="contact-form__status" aria-live="polite">
+          {state.status === "sent" && "Thanks — your message is on its way."}
+          {state.status === "error" &&
+            !state.errors &&
+            "Something went wrong. Please try again."}
+        </p>
+      </div>
+    </form>
+  );
+}
