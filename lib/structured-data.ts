@@ -40,7 +40,9 @@ export const structuredData = {
       },
       knowsAbout: [
         ...skillGroups.flatMap((group) => [...group.items]),
+        "Full-Stack Development",
         "Frontend Architecture",
+        "Backend Development",
         "Web Performance",
         "Accessibility",
       ],

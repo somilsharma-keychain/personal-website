@@ -7,7 +7,7 @@ export function SkillsSection() {
       <SectionHeading
         eyebrow="Skills"
         title="What I work with"
-        description="React, Next.js, and TypeScript day to day, plus enough backend and tooling to ship a feature end to end without waiting on anyone."
+        description="React, Next.js, and TypeScript on the frontend; Java, Spring Boot, and Postgres on the backend. Enough of both to ship a feature end to end without waiting on anyone."
       />
 
       <div className="skill-groups">

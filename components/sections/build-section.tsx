@@ -10,7 +10,7 @@ export function BuildSection() {
         <SectionHeading
           eyebrow="Build"
           title="How I built this site"
-          description=""
+          description="A Next.js frontend backed by my own Spring Boot API and Postgres database, which powers the contact form below."
         />
 
         <div className="stack-groups">

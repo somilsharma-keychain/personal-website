@@ -5,9 +5,9 @@ export const profile = {
   email: "iamsomilsharma@gmail.com",
   linkedin: "https://in.linkedin.com/in/somil-sharma-bits-pilani",
   resumeHref: "/Somil_Sharma_Resume.pdf",
-  role: "Frontend Engineer",
+  role: "Product Engineer",
   summary:
-    "Frontend engineer (React, Next.js, TypeScript) who builds 0→1 products at startup pace. I joined a US startup at ~30 engineers and shipped through its scale-up past 120, building its CRM from the ground up while working daily with US-based product, design, and GTM teams. Before that I built payment flows processing ~65% of revenue at a fintech. AI-native workflow, and I own web performance end to end.",
+    "Full-stack product engineer (React, Next.js, TypeScript on the frontend; Java, Spring Boot, and Postgres on the backend) who builds 0→1 products at startup pace. I joined a US startup at ~30 engineers and shipped through its scale-up past 120, building its CRM from the ground up while working daily with US-based product, design, and GTM teams. Before that I built payment flows processing ~65% of revenue at a fintech. Today I ship on both sides of the stack: frontend features in the CRM and backend work in our Java/Spring Boot services. AI-native workflow, and I own web performance end to end.",
 } as const;
 
 export const navigation = [
@@ -22,7 +22,15 @@ export const navigation = [
 export const skillGroups = [
   {
     label: "Languages",
-    items: ["TypeScript", "JavaScript (ES6+)", "HTML5", "CSS3", "Python", "Java"],
+    items: [
+      "TypeScript",
+      "JavaScript (ES6+)",
+      "Java",
+      "SQL",
+      "HTML5",
+      "CSS3",
+      "Python",
+    ],
   },
   {
     label: "Frontend",
@@ -38,11 +46,20 @@ export const skillGroups = [
     ],
   },
   {
-    label: "Tools & Platforms",
+    label: "Backend",
     items: [
+      "Spring Boot",
+      "Spring Data JPA",
+      "PostgreSQL",
+      "REST APIs",
+      "Bean Validation",
       "Node.js",
       "NestJS",
-      "REST APIs",
+    ],
+  },
+  {
+    label: "Tools & Platforms",
+    items: [
       "Git",
       "Docker",
       "AWS",
@@ -56,7 +73,18 @@ export const skillGroups = [
 
 export const experiences = [
   {
-    eyebrow: "Aug 2025 - Present",
+    eyebrow: "Nov 2026 - Present",
+    company: "Keychain",
+    title: "Product Engineer",
+    href: "https://www.keychain.com",
+    bullets: [
+      "Moved from Frontend Engineer to Product Engineer to own features end to end, across the React frontend and Keychain's Java/Spring Boot backend.",
+      "Built the backend for scanning a contact photo into a CRM contact in Keychain's Java/Spring Boot services.",
+      "Wrote the backend technical design (TRD) for recording internal meetings with Keychain's AI notetaker, covering org settings, permissions, and recap emails.",
+    ],
+  },
+  {
+    eyebrow: "Aug 2025 - Nov 2026",
     company: "Keychain",
     title: "Frontend Engineer",
     href: "https://www.keychain.com",
@@ -114,15 +142,27 @@ export const experiences = [
 export const stackGroups = [
   {
     label: "Site Stack",
-    items: ["Next.js 14", "React 18", "TypeScript", "App Router"],
+    items: [
+      "Next.js 16",
+      "React 19",
+      "TypeScript",
+      "Server Actions",
+      "Custom CSS",
+    ],
   },
   {
-    label: "Interface System",
-    items: ["Custom CSS", "Responsive layout", "Semantic HTML"],
+    label: "Backend",
+    items: [
+      "Java 21",
+      "Spring Boot",
+      "Spring Data JPA",
+      "PostgreSQL",
+      "Bean Validation",
+    ],
   },
   {
     label: "Engineering Tooling",
-    items: ["ESLint", "Static generation", "Production build checks", "Lighthouse audit"],
+    items: ["ESLint", "Prettier", "Static generation", "Lighthouse audit"],
   },
 ] as const;
 
@@ -135,10 +175,12 @@ export const achievements = [
 export const publications = [
   {
     eyebrow: "Preprint · 2026",
-    title: "Accessibility and Semantic Quality Regressions in AI-Assisted React Development: An Empirical Study",
+    title:
+      "Accessibility and Semantic Quality Regressions in AI-Assisted React Development: An Empirical Study",
     venue: "Zenodo",
     doiHref: "https://doi.org/10.5281/zenodo.20482307",
-    replicationHref: "https://github.com/SomilKSharma/ai-react-accessibility-study",
+    replicationHref:
+      "https://github.com/SomilKSharma/ai-react-accessibility-study",
     // arXivHref: pending Kästner's endorsement — uncomment once live
     description:
       "Empirical study measuring how AI coding tools (Cursor, Copilot) affect accessibility violations and code complexity in React/TypeScript projects. Uses difference-in-differences with Tobit regression across axe-core audits and AST analysis. Key finding: axe violations show no statistically significant increase attributable to AI assistance; document structure violations are the predominant category.",

@@ -4,14 +4,17 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://somil-sharma.com"),
-  title: "Somil Sharma | Frontend Engineer | React, Next.js, TypeScript",
+  title: "Somil Sharma | Product Engineer | React, Next.js, Java, Spring Boot",
   description:
-    "Somil Sharma is a frontend engineer in Dehradun, India building 0→1 web products with React, Next.js, and TypeScript. CRM, payments, and web performance work for US-based product teams.",
+    "Somil Sharma is a full-stack product engineer in Dehradun, India building 0→1 web products with React, Next.js, TypeScript, Java, and Spring Boot. CRM, payments, and web performance work for US-based product teams.",
   alternates: {
     canonical: "/",
   },
   keywords: [
     "Somil Sharma",
+    "Product Engineer",
+    "Full-Stack Engineer",
+    "Full-Stack Developer",
     "Frontend Engineer",
     "Frontend Developer",
     "React Developer",
@@ -24,8 +27,12 @@ export const metadata: Metadata = {
     "Core Web Vitals",
     "Technical SEO",
     "NestJS",
+    "Java",
+    "Spring Boot",
+    "PostgreSQL",
+    "Full-Stack Engineer Dehradun",
     "Frontend Engineer Dehradun",
-    "Frontend Engineer for hire",
+    "Full-Stack Engineer for hire",
     "React frontend engineer",
     "Next.js frontend engineer",
     "TypeScript frontend developer",
@@ -48,9 +55,10 @@ export const metadata: Metadata = {
   },
   openGraph: {
     url: "/",
-    title: "Somil Sharma | Frontend Engineer | React, Next.js, TypeScript",
+    title:
+      "Somil Sharma | Product Engineer | React, Next.js, Java, Spring Boot",
     description:
-      "Frontend engineer building fast, polished web products with React, Next.js, TypeScript, HTML, and CSS.",
+      "Full-stack product engineer building fast, polished web products with React, Next.js, TypeScript, Java, and Spring Boot.",
     type: "website",
     locale: "en_IN",
     siteName: "Somil Sharma Portfolio",
@@ -59,19 +67,20 @@ export const metadata: Metadata = {
         url: "/seo/somil-sharma-social.jpg",
         width: 1200,
         height: 1235,
-        alt: "Somil Sharma, frontend engineer",
+        alt: "Somil Sharma, product engineer",
       },
     ],
   },
   twitter: {
     card: "summary",
-    title: "Somil Sharma | Frontend Engineer | React, Next.js, TypeScript",
+    title:
+      "Somil Sharma | Product Engineer | React, Next.js, Java, Spring Boot",
     description:
-      "Frontend engineer building fast, polished web products with React, Next.js, TypeScript, HTML, and CSS.",
+      "Full-stack product engineer building fast, polished web products with React, Next.js, TypeScript, Java, and Spring Boot.",
     images: [
       {
         url: "/seo/somil-sharma-social.jpg",
-        alt: "Somil Sharma, frontend engineer",
+        alt: "Somil Sharma, product engineer",
       },
     ],
   },

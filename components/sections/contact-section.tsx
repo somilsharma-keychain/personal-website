@@ -5,11 +5,11 @@ export function ContactSection() {
   return (
     <section id="contact" className="content-section contact-section">
       <p className="eyebrow">Contact</p>
-      <h2>Open to good frontend work.</h2>
+      <h2>Open to good full-stack work.</h2>
       <p>
         Based in {profile.location}, working with US-based teams. Reach out if
-        you are hiring for frontend roles or just want to talk product and
-        engineering.
+        you are hiring for full-stack or frontend roles or just want to talk
+        product and engineering.
       </p>
       <ContactForm />
       <p className="contact-alt">Or reach me directly</p>
