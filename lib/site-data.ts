@@ -79,8 +79,9 @@ export const experiences = [
     href: "https://www.keychain.com",
     bullets: [
       "Moved from Frontend Engineer to Product Engineer to own features end to end, across the React frontend and Keychain's Java/Spring Boot backend.",
-      "Built the backend for scanning a contact photo into a CRM contact in Keychain's Java/Spring Boot services.",
-      "Wrote the backend technical design (TRD) for recording internal meetings with Keychain's AI notetaker, covering org settings, permissions, and recap emails.",
+      "Built recording of internal meetings for Keychain's AI notetaker across three Spring Boot services: meeting eligibility rules, org and personal settings, a searchable recordings list, and recording thumbnails generated with ffmpeg.",
+      "Built photo-to-contact scanning end to end: presigned uploads and Spring Boot endpoints in the CRM, an LLM extraction service in Python, and daily scan limits shared across pods through Redis.",
+      "Built the Saved Lists backend: Postgres schema and repositories, a background task framework that keeps list membership current, and list cards on the activity timeline.",
     ],
   },
   {
@@ -90,6 +91,7 @@ export const experiences = [
     href: "https://www.keychain.com",
     bullets: [
       "Core engineer on Keychain's CRM, built from scratch: shipped the Accounts and Contacts modules end to end, including list views with search, filter, and sort, detail pages, and activity timelines mapping user relationships against a 100K+ company graph.",
+      "Started shipping Java/Spring Boot backend work in the CRM: the Import from File API (storage, validation, Slack alerts, and a cleanup job for stale imports) and 'Created by' filters on Accounts, Connections, and Deals.",
       "Built inline editing across the CRM's data tables (Accounts, Deals, Connections) with Excel-like cell editing, optimistic updates, rollback on failure, and full error handling.",
       "Built automated Core Web Vitals monitoring (LCP, INP, CLS) on CrUX data with scheduled Node.js reporting and regression alerting, and used it to catch a production CLS regression.",
       "Created a high-fidelity, resettable product demo environment for customer demos, with vertical-specific datasets, embedded routing, and feature-flag controls.",
