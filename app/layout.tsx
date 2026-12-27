@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://somil-sharma.com"),
   title: "Somil Sharma | Product Engineer | React, Next.js, Java, Spring Boot",
   description:
-    "Somil Sharma is a full-stack product engineer in Dehradun, India building 0→1 web products with React, Next.js, TypeScript, Java, and Spring Boot. CRM, payments, and web performance work for US-based product teams.",
+    "Somil Sharma is a full-stack product engineer in Gurugram, India building 0→1 web products with React, Next.js, TypeScript, Java, and Spring Boot. CRM, payments, and web performance work for US-based product teams.",
   alternates: {
     canonical: "/",
   },
@@ -30,8 +30,8 @@ export const metadata: Metadata = {
     "Java",
     "Spring Boot",
     "PostgreSQL",
-    "Full-Stack Engineer Dehradun",
-    "Frontend Engineer Dehradun",
+    "Full-Stack Engineer Gurugram",
+    "Frontend Engineer Gurugram",
     "Full-Stack Engineer for hire",
     "React frontend engineer",
     "Next.js frontend engineer",
