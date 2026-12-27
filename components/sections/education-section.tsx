@@ -7,7 +7,7 @@ export function EducationSection() {
       <SectionHeading
         eyebrow="Education"
         title="Where I studied"
-        description="A physics background at BITS Pilani, a computer science master's, and certifications picked up along the way."
+        description="I studied physics at BITS Pilani, then did a master's in computer science, with certifications picked up along the way."
       />
 
       <div className="systems-stack">
