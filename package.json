@@ -15,6 +15,7 @@
     "metrics:update": "pnpm build:compile && pnpm perf:audit && pnpm metrics:refresh && pnpm build:compile"
   },
   "dependencies": {
+    "@vercel/analytics": "^2.0.1",
     "next": "16.5.3",
     "react": "19.3.1",
     "react-dom": "19.3.1"
