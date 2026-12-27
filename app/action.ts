@@ -23,14 +23,19 @@ export async function submitContact(
     message: String(formData.get("message") ?? ""),
   };
 
-  // calling BE
-  const response = await fetch(`${process.env.API_URL}/contact`, {
-    method: "POST",
-    body: JSON.stringify(values),
-    headers: {
-      "Content-Type": "application/json",
-    },
-  });
+  // calling BE (if the backend is down or not configured, show the generic error)
+  let response: Response;
+  try {
+    response = await fetch(`${process.env.API_URL}/contact`, {
+      method: "POST",
+      body: JSON.stringify(values),
+      headers: {
+        "Content-Type": "application/json",
+      },
+    });
+  } catch {
+    return { status: "error", values };
+  }
 
   if (response.ok) {
     return { status: "sent" };
